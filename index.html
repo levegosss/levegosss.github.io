@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DUEL ARENA - 2 Player Games</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+
+  <header class="topbar">
+    <div class="brand">DUEL<span>ARENA</span></div>
+    <div class="top-label">LOCAL MULTIPLAYER</div>
+  </header>
+
+  <main>
+    <section id="menuScreen" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">2 OYUNCU · 1 KLAVYE · 30 OYUN</div>
+        <h1>ARENA'YA<br><span>HOŞ GELDİN</span></h1>
+        <p>Arkadaşına karşı mücadele et. 10 rastgele oyunu kazan ve şampiyon ol.</p>
+      </div>
+
+      <div class="player-setup">
+        <div class="player-card player-one">
+          <div class="player-number">PLAYER 01</div>
+          <div class="player-symbol">1</div>
+          <label for="name1">OYUNCU 1</label>
+          <input id="name1" maxlength="14" placeholder="İsmini yaz..." autocomplete="off">
+          <div class="key-hint">W A S D <span>+</span> F / G</div>
+        </div>
+
+        <div class="versus">VS</div>
+
+        <div class="player-card player-two">
+          <div class="player-number">PLAYER 02</div>
+          <div class="player-symbol">2</div>
+          <label for="name2">OYUNCU 2</label>
+          <input id="name2" maxlength="14" placeholder="İsmini yaz..." autocomplete="off">
+          <div class="key-hint">↑ ← ↓ → <span>+</span> ENTER / SHIFT</div>
+        </div>
+      </div>
+
+      <div class="tournament-info">
+        <div><strong>30</strong><span>TOPLAM OYUN</span></div>
+        <div><strong>10</strong><span>RASTGELE TUR</span></div>
+        <div><strong>1</strong><span>ŞAMPİYON</span></div>
+      </div>
+
+      <button id="startBtn" class="primary-button">TURNUVAYI BAŞLAT <span>→</span></button>
+      <p class="small-note">Oyunlar aynı bilgisayarda, aynı klavyeyle oynanır.</p>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-top">
+        <button id="exitBtn" class="small-button">← MENÜ</button>
+        <div class="round-info">
+          <span id="roundLabel">1. OYUN / 10</span>
+          <div class="round-track"><div id="roundProgress"></div></div>
+        </div>
+        <div id="timer" class="timer">30</div>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-player p1-score">
+          <span id="gameName1">OYUNCU 1</span>
+          <strong id="score1">0</strong>
+        </div>
+        <div class="score-divider">:</div>
+        <div class="score-player p2-score">
+          <span id="gameName2">OYUNCU 2</span>
+          <strong id="score2">0</strong>
+        </div>
+      </div>
+
+      <div class="game-heading">
+        <div class="eyebrow" id="gameCategory">MINI GAME</div>
+        <h2 id="gameTitle">OYUN BAŞLIĞI</h2>
+        <p id="gameDescription">Oyun açıklaması burada görünecek.</p>
+      </div>
+
+      <div class="arena-wrap">
+        <canvas id="gameCanvas" width="900" height="500"></canvas>
+        <div id="countdownOverlay" class="countdown-overlay hidden">
+          <strong id="countdownNumber">3</strong>
+        </div>
+        <div id="gameMessage" class="game-message hidden"></div>
+      </div>
+
+      <div class="controls-info">
+        <div><span class="control-dot blue"></span><strong id="controlName1">OYUNCU 1</strong><span>WASD · F · G</span></div>
+        <div><span class="control-dot pink"></span><strong id="controlName2">OYUNCU 2</strong><span>OK TUŞLARI · ENTER · SHIFT</span></div>
+      </div>
+
+      <div class="game-footer">
+        <span id="gameHint">Hazır olun!</span>
+        <button id="nextBtn" class="primary-button hidden">DEVAM ET →</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="eyebrow">TURNUVA TAMAMLANDI</div>
+      <h1 id="resultTitle">ŞAMPİYON!</h1>
+      <p id="resultSubtitle"></p>
+      <div class="final-score">
+        <div><span id="resultName1">OYUNCU 1</span><strong id="resultScore1">0</strong></div>
+        <div class="final-colon">:</div>
+        <div><span id="resultName2">OYUNCU 2</span><strong id="resultScore2">0</strong></div>
+      </div>
+      <div id="matchHistory" class="match-history"></div>
+      <button id="restartBtn" class="primary-button">YENİ TURNUVA ↻</button>
+    </section>
+  </main>
+
+  <footer>DUEL ARENA <span>·</span> LOCAL BATTLE SYSTEM</footer>
+
+  <script src="games.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
